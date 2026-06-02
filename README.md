@@ -13,7 +13,7 @@ Pay-per-query startup intelligence agent. PitchBook-level research for the peopl
 2. Return HTTP `402 Payment Required` with x402 payment terms.
 3. Verify USDC payment on Base via x402 facilitator.
 4. Run Tavily multi-source search (Crunchbase, TechCrunch, SEC EDGAR, LinkedIn, open web).
-5. Synthesize results into a structured one-page brief via OpenAI (Azure-routable).
+5. Synthesize results into a structured one-page brief via Azure OpenAI (OpenAI direct as fallback).
 6. Return JSON brief.
 
 Total latency target: <10s. Cost per query: ~$0.005 USDC.
@@ -42,7 +42,7 @@ Total latency target: <10s. Cost per query: ~$0.005 USDC.
 │  - settle on Base      │         └────────┬─────────────────────────┘
 └────────────────────────┘                  │
                                             ├──▶ Tavily Search SDK
-                                            ├──▶ OpenAI SDK (gpt-4o-mini; Azure-routable)
+                                            ├──▶ Azure OpenAI (gpt-4o-mini; OpenAI fallback)
                                             └──▶ Postgres (query log, briefs cache)
 
 Caller wallet:  Coinbase CDP Agentic Wallet (autonomously signs the X-PAYMENT)
@@ -58,7 +58,7 @@ Server wallet:  Coinbase CDP wallet (receives settled USDC on Base)
 | Runtime | Node 20 + TypeScript |
 | HTTP | Express (x402 middleware compat) |
 | Search | Tavily SDK (`@tavily/core`) |
-| LLM | OpenAI SDK (gpt-4o-mini default) — Azure OpenAI as drop-in override via env |
+| LLM | Azure OpenAI (gpt-4o-mini, primary) — OpenAI direct as fallback via env |
 | Wallet (caller side, demo) | Coinbase CDP Agentic Wallets ([launch ref](https://www.coinbase.com/developer-platform/discover/launches/agentic-wallets)) |
 | Wallet (server side) | Coinbase CDP wallet — receives settled USDC |
 | Payments | `x402-express` middleware, USDC on Base Sepolia (demo) / Base mainnet (prod) |
@@ -171,7 +171,7 @@ Solo build. Branches kept for organized commits + clean PR history (judges look 
 | `feature/x402-middleware` | x402-express setup + pricing config |
 | `feature/tavily-search` | Tavily search wrapper + source filtering |
 | `feature/agentkit-wallet` | Coinbase Agentic Wallet (`awal`) + x402 signing |
-| `feature/synthesis-agent` | Azure OpenAI synthesis → structured brief |
+| `feature/synthesis-agent` | Azure OpenAI synthesis → structured brief (OpenAI fallback) |
 | `feature/orchestrator` | Pipeline glue: search → synth → return |
 
 PR rule: feature → main, squash merge. No direct commits to main after scaffold.
@@ -184,7 +184,8 @@ Postgres/DB deferred to v0.2. v0 uses in-memory query log only. Judges don't nee
 
 See `.env.example`. Required vars:
 
-- `OPENAI_API_KEY` (synthesis) — Azure OpenAI override via `AZURE_OPENAI_*` if available
+- `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION` (synthesis; primary)
+- `OPENAI_API_KEY` (fallback; only used if Azure vars unset)
 - `TAVILY_API_KEY` (search)
 - `CDP_API_KEY_NAME`, `CDP_API_KEY_PRIVATE_KEY` (Coinbase Developer Platform — NOT the coinbase.com exchange key)
 - `X402_FACILITATOR_URL`, `X402_RECEIVING_ADDRESS`, `X402_NETWORK`, `X402_PRICE_USDC`
@@ -235,5 +236,5 @@ npm run dev           # tsx watch on :8787
 
 - **Tavily**: real-time multi-source web search is the data layer.
 - **Coinbase**: x402 protocol + CDP Agentic Wallets handle autonomous payment.
-- **Microsoft**: Azure Container Apps hosts the agent runtime; Azure OpenAI optional fallback for synthesis.
+- **Microsoft**: Azure Container Apps hosts the agent runtime; Azure OpenAI powers synthesis.
 - **x402**: every paid call uses HTTP 402 + USDC settlement on Base.
