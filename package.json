@@ -10,7 +10,8 @@
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:tavily": "tsx scripts/test-tavily.ts"
+    "test:tavily": "tsx scripts/test-tavily.ts",
+    "test:synth": "tsx scripts/test-synth.ts"
   },
   "dependencies": {
     "@coinbase/coinbase-sdk": "^0.13.0",
