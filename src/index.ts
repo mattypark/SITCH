@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/healthz", (_req, res) => {
-  res.json({ ok: true, service: "atlasai-backend", version: "0.1.0" });
+  res.json({ ok: true, service: "sitch-backend", version: "0.1.0" });
 });
 
 app.get("/pricing", (_req, res) => {
@@ -22,5 +22,5 @@ app.use("/query", queryRouter);
 
 const port = Number(process.env.PORT ?? 8787);
 app.listen(port, () => {
-  console.log(`atlasai-backend listening on :${port}`);
+  console.log(`sitch-backend listening on :${port}`);
 });

@@ -1,4 +1,4 @@
-# AtlasAI — Backend
+# SITCH — Backend
 
 Pay-per-query startup intelligence agent. PitchBook-level research for the people priced out: founders, students, small funds. No subscription. No API key. Pay per query in USDC on Base via x402.
 
@@ -71,7 +71,7 @@ Server wallet:  Coinbase CDP wallet (receives settled USDC on Base)
 ## Repo layout
 
 ```
-atlasai-backend/
+sitch-backend/
 ├── README.md
 ├── package.json
 ├── tsconfig.json
@@ -163,16 +163,20 @@ Returns current per-query pricing in USDC. No payment required.
 
 ## Branching
 
+Solo build. Branches kept for organized commits + clean PR history (judges look at repo activity).
+
 | Branch | Purpose |
 |--------|---------|
 | `main` | Demo-ready. Scaffold + merged features. |
 | `feature/x402-middleware` | x402-express setup + pricing config |
 | `feature/tavily-search` | Tavily search wrapper + source filtering |
-| `feature/agentkit-wallet` | Coinbase CDP server + caller wallet integration |
-| `feature/synthesis-agent` | Claude tool-use brief generation |
+| `feature/agentkit-wallet` | Coinbase Agentic Wallet (`awal`) + x402 signing |
+| `feature/synthesis-agent` | Azure OpenAI synthesis → structured brief |
 | `feature/orchestrator` | Pipeline glue: search → synth → return |
 
 PR rule: feature → main, squash merge. No direct commits to main after scaffold.
+
+Postgres/DB deferred to v0.2. v0 uses in-memory query log only. Judges don't need persistence for a 60-sec demo.
 
 ---
 
