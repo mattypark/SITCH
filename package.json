@@ -2,14 +2,15 @@
   "name": "sitch-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "SITCH — pay-per-query startup intelligence agent. x402 + Tavily + Coinbase Agentic Wallet + OpenAI.",
+  "description": "SITCH \u2014 pay-per-query startup intelligence agent. x402 + Tavily + Coinbase Agentic Wallet + OpenAI.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:tavily": "tsx scripts/test-tavily.ts"
   },
   "dependencies": {
     "@coinbase/coinbase-sdk": "^0.13.0",
