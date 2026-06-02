@@ -1,4 +1,4 @@
-// Claude-driven synthesis: raw Tavily hits -> structured one-page brief.
+// OpenAI-driven synthesis: raw Tavily hits -> structured one-page brief.
 // Implementation lands on branch: feature/synthesis-agent
 //
 // Output shape (also documented in README):
