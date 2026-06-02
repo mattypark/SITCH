@@ -1,4 +1,4 @@
-# PitchIntel — Backend
+# AtlasAI — Backend
 
 Pay-per-query startup intelligence agent. PitchBook-level research for the people priced out: founders, students, small funds. No subscription. No API key. Pay per query in USDC on Base via x402.
 
@@ -71,7 +71,7 @@ Server wallet:  Coinbase CDP wallet (receives settled USDC on Base)
 ## Repo layout
 
 ```
-pitchintel-backend/
+atlasai-backend/
 ├── README.md
 ├── package.json
 ├── tsconfig.json

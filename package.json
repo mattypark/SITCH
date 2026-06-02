@@ -1,8 +1,8 @@
 {
-  "name": "pitchintel-backend",
+  "name": "atlasai-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "Pay-per-query startup intelligence agent. x402 + Tavily + CDP Agentic Wallets + Claude.",
+  "description": "AtlasAI — pay-per-query startup intelligence agent. x402 + Tavily + CDP Agentic Wallets + Azure OpenAI.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
